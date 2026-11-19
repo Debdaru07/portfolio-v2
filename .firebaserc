@@ -1,5 +1,18 @@
 {
   "projects": {
     "default": "debdarus-portfolio"
-  }
+  },
+  "targets": {
+    "debdarus-portfolio": {
+      "hosting": {
+        "main": [
+          "debdarus-portfolio"
+        ],
+        "named": [
+          "debdaru-dasgupta"
+        ]
+      }
+    }
+  },
+  "etags": {}
 }

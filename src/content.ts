@@ -53,9 +53,9 @@ export const roles: Role[] = [
     client: 'QJumper · AU/NZ food-retail ordering & POS',
     place: 'Remote',
     points: [
-      'Build the Flutter POS and online-ordering apps that food-retail stores across Australia and New Zealand run on.',
-      'Architect shared libraries and a token-based dynamic theming system reused across apps and brands.',
-      'Ship behind LaunchDarkly feature flags, sync orders in realtime on Ably, and gate every PR with Patrol tests in GitHub Actions.',
+      'Build the Flutter POS and online-ordering apps that 30+ food-retail stores across Australia and New Zealand run on, handling 3,000+ orders a day.',
+      'Architected shared libraries and a token-based dynamic theming system reused across 3 repositories.',
+      'Ship behind LaunchDarkly feature flags to cut rollback time, sync orders in realtime across store devices on Ably, and gate every PR with Patrol tests in GitHub Actions.',
       'Instrument New Relic for crash analytics, logging and performance monitoring.',
     ],
   },
@@ -66,9 +66,9 @@ export const roles: Role[] = [
     client: 'Illumia Ventures · Dubai',
     place: 'Panchkula, India',
     points: [
-      'Led Flutter development of five AI-powered MVPs, from architecture to release.',
-      'Built an AI language tutor with voice and text conversations on GPT, Whisper and the Assistants API.',
-      'Standardised MVVM + Riverpod and a shared component library across every project; mentored Flutter developers.',
+      'Led Flutter development of five AI-powered MVPs, from architecture to release, in a team of 6 developers.',
+      'Built an AI language tutor with voice and text conversations on GPT, Whisper and the Assistants API; prototyped PDF question-answering with retrieval on ChromaDB.',
+      'Standardised MVVM + Riverpod and a shared component library across every project; mentored 2 Flutter interns.',
     ],
   },
   {
