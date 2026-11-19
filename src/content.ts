@@ -1,0 +1,320 @@
+export type Category = 'platform' | 'mobile' | 'fullstack' | 'ai';
+export type Status = 'Live' | 'Shipped' | 'In QA' | 'Private';
+
+export interface Project {
+  id: string;
+  name: string;
+  tagline: string;
+  status: Status;
+  categories: Category[];
+  colour: string;
+  ink: string;
+  glyph: string;
+  points: string[];
+  stack: string[];
+  link?: { href: string; label: string };
+}
+
+export interface Role {
+  dates: string;
+  title: string;
+  org: string;
+  client?: string;
+  place: string;
+  points: string[];
+}
+
+export const profile = {
+  name: 'Debdaru Dasgupta',
+  role: 'Software Engineer',
+  focus: 'Flutter · Product platforms · Full-stack',
+  location: 'Agartala, India',
+  availability: 'Open to remote roles',
+  email: 'debdarudasgupta0799@gmail.com',
+  github: 'https://github.com/Debdaru07',
+  linkedin: 'https://www.linkedin.com/in/debdaru-dasgupta-a64323197/',
+  resume: '/Debdaru_Dasgupta_Resume.pdf',
+  intro:
+    'I build products end to end: Flutter apps for enterprise retail, multi-tenant SaaS platforms, and the shared kits, theming engines and release tooling that sit underneath them.',
+};
+
+export const stats = [
+  { value: 4, suffix: '+', label: 'years shipping production software' },
+  { value: 10, suffix: '+', label: 'products designed and built' },
+  { value: 5, suffix: '', label: 'AI-powered MVPs led' },
+  { value: 4, suffix: '', label: 'SDKs: Flutter, Web, React, React Native' },
+];
+
+export const roles: Role[] = [
+  {
+    dates: 'Feb 2026 — Now',
+    title: 'Software Engineer (Flutter)',
+    org: 'Outsourced Global',
+    client: 'QJumper · AU/NZ food-retail ordering & POS',
+    place: 'Remote',
+    points: [
+      'Build the Flutter POS and online-ordering apps that food-retail stores across Australia and New Zealand run on.',
+      'Architect shared libraries and a token-based dynamic theming system reused across apps and brands.',
+      'Ship behind LaunchDarkly feature flags, sync orders in realtime on Ably, and gate every PR with Patrol tests in GitHub Actions.',
+      'Instrument New Relic for crash analytics, logging and performance monitoring.',
+    ],
+  },
+  {
+    dates: 'Mar 2025 — Feb 2026',
+    title: 'Software Engineer',
+    org: 'Tri Color Initiatives',
+    client: 'Illumia Ventures · Dubai',
+    place: 'Panchkula, India',
+    points: [
+      'Led Flutter development of five AI-powered MVPs, from architecture to release.',
+      'Built an AI language tutor with voice and text conversations on GPT, Whisper and the Assistants API.',
+      'Standardised MVVM + Riverpod and a shared component library across every project; mentored Flutter developers.',
+    ],
+  },
+  {
+    dates: 'Aug 2022 — Feb 2025',
+    title: 'Software Engineer',
+    org: 'Agelix Consulting',
+    place: 'Gurugram, India',
+    points: [
+      'Built Service Maestro, an enterprise field-service app live on Google Play and the App Store.',
+      'Delivered Flutter clients for Government Case Management and Contract Lifecycle Management platforms.',
+      'Automated Android, iOS and Flutter Web releases with Azure DevOps CI/CD.',
+    ],
+  },
+];
+
+export const projects: Project[] = [
+  {
+    id: 'evervows',
+    name: 'EverVows',
+    tagline: 'Multi-tenant wedding invitations, rooted in culture.',
+    status: 'Live',
+    categories: ['platform', 'fullstack'],
+    colour: '#2F4A7A',
+    ink: '#FFFFFF',
+    glyph: '❦',
+    points: [
+      'Per-couple portals plus a platform control console with audit log, kill switches and draft-to-live publishing.',
+      'Theming engine with 13 culture-specific design packs, generated palettes and automatic WCAG AA contrast correction.',
+      'CI runs tests on PGlite and PostgreSQL, applies migrations and ships preview and production builds.',
+    ],
+    stack: ['React', 'TypeScript', 'Fastify', 'Kysely', 'PostgreSQL', 'Vercel'],
+    link: { href: 'https://evervows-studio.web.app', label: 'evervows-studio.web.app' },
+  },
+  {
+    id: 'theme-studio',
+    name: 'Theme Studio',
+    tagline: 'Runtime theming for SaaS sold to many brands.',
+    status: 'Live',
+    categories: ['platform', 'mobile'],
+    colour: '#111111',
+    ink: '#FFFFFF',
+    glyph: '◐',
+    points: [
+      'Platform → tenant → client themes resolve into one token set; apps re-theme at runtime with no rebuild or store release.',
+      'Live preview on phone, tablet and desktop, drafts, history and publishing.',
+      'SDKs for Flutter, Web, React and React Native; packages published on npm.',
+    ],
+    stack: ['Fastify', 'libSQL', 'React', 'Flutter', 'React Native', 'Zod'],
+    link: { href: 'https://www.npmjs.com/package/@debdaru07/react', label: 'npm · @debdaru07/react' },
+  },
+  {
+    id: 'platform-console',
+    name: 'Platform Console',
+    tagline: 'Plans, feature flags and releases for every product.',
+    status: 'In QA',
+    categories: ['platform', 'fullstack'],
+    colour: '#1F4E79',
+    ink: '#FFFFFF',
+    glyph: '⏻',
+    points: [
+      'Per-customer subscriptions, plans, overrides and bundles resolve into versioned entitlement snapshots.',
+      'Product APIs follow changes in seconds over SSE, with ETag polling as the fallback.',
+      'Release records drive in-app update prompts and block outdated clients.',
+    ],
+    stack: ['Fastify', 'Kysely', 'PostgreSQL', 'React', 'SSE'],
+  },
+  {
+    id: 'qr-ordering',
+    name: 'QR Ordering',
+    tagline: 'Scan the table, order, done — for cafés and restaurants.',
+    status: 'In QA',
+    categories: ['fullstack'],
+    colour: '#E4572E',
+    ink: '#FFFFFF',
+    glyph: '⌗',
+    points: [
+      'White-label guest ordering page plus a staff portal with a live order board, menu photos and printable table QRs.',
+      'Guest order changes, waiter calls, refunds and plan-based feature gates from Platform Console.',
+      'Published as packages that the Turf Booking admin embeds as its café.',
+    ],
+    stack: ['Fastify', 'Kysely', 'PostgreSQL', 'React', 'Supabase'],
+  },
+  {
+    id: 'turf-booking',
+    name: 'Turf Booking',
+    tagline: 'Book a pitch, order food to it.',
+    status: 'In QA',
+    categories: ['mobile', 'fullstack'],
+    colour: '#B6E61B',
+    ink: '#0B0B0B',
+    glyph: '◎',
+    points: [
+      'Flutter player app, React venue admin and a Node API, each in Clean Architecture with architecture tests.',
+      'Peak pricing, coupons and an owner-configurable loyalty programme.',
+      'Pitch-side food ordering through the QR Ordering integration.',
+    ],
+    stack: ['Flutter', 'React', 'Fastify', 'PostgreSQL', 'Firebase'],
+  },
+  {
+    id: 'keyhand',
+    name: 'Keyhand',
+    tagline: 'Hire a verified driver for your own car.',
+    status: 'Live',
+    categories: ['fullstack'],
+    colour: '#F2A100',
+    ink: '#0B0B0B',
+    glyph: '⚿',
+    points: [
+      'Owners post trips, verified drivers bid; live trip links, start codes and hold-to-SOS.',
+      'Web push over FCM, Leaflet maps and a daily cron that expires requests and pauses lapsed licences.',
+      'Playwright end-to-end trip tests and Firestore rules tests in CI.',
+    ],
+    stack: ['React', 'Firestore', 'Vercel', 'FCM', 'Playwright'],
+    link: { href: 'https://keyhand-app.web.app', label: 'keyhand-app.web.app' },
+  },
+  {
+    id: 'declutter',
+    name: 'DeClutter',
+    tagline: 'Give things away to people nearby.',
+    status: 'Live',
+    categories: ['mobile', 'fullstack'],
+    colour: '#2E7D5B',
+    ink: '#FFFFFF',
+    glyph: '♲',
+    points: [
+      'Web app plus an Expo React Native app on one Supabase backend.',
+      'Branded at runtime through Theme Studio.',
+      'GitHub Actions deploys QA, then production, on every push.',
+    ],
+    stack: ['React', 'React Native', 'Expo', 'Supabase', 'Firebase'],
+    link: { href: 'https://declutter-debdaru.web.app', label: 'declutter-debdaru.web.app' },
+  },
+  {
+    id: 'cue-hisaab',
+    name: 'Cue Hisaab',
+    tagline: 'Who pays for the frame? Snooker and pool, settled.',
+    status: 'Live',
+    categories: ['fullstack'],
+    colour: '#0F5132',
+    ink: '#FFFFFF',
+    glyph: '●',
+    points: [
+      'Splits a parlour bill per frame, with fewest-transfer settle-up and a running khata.',
+      'Ladders and ranks for snooker and 8/9/10-ball, per-parlour rates.',
+      'A mascot that talks in Agartala Bangla; used by real players at local parlours.',
+    ],
+    stack: ['React', 'Firebase', 'Firestore'],
+    link: { href: 'https://cue-hisaab.web.app', label: 'cue-hisaab.web.app' },
+  },
+  {
+    id: 'upforit',
+    name: 'Up For It?',
+    tagline: 'Real-world plans: “Anyone up for it?”',
+    status: 'In QA',
+    categories: ['mobile', 'fullstack'],
+    colour: '#8B3DFF',
+    ink: '#FFFFFF',
+    glyph: '?',
+    points: [
+      'Host or join gedis, rides, runs and café hops; ideas go live when enough people are in.',
+      'SQL-agnostic data layer tested on PostgreSQL and MySQL in CI.',
+      'Android builds ship to testers through Firebase App Distribution.',
+    ],
+    stack: ['React Native', 'React', 'Fastify', 'Kysely', 'Neon'],
+  },
+  {
+    id: 'app-kit',
+    name: 'App Kit',
+    tagline: 'The shared foundation under my products.',
+    status: 'Private',
+    categories: ['platform', 'mobile'],
+    colour: '#3A3A3A',
+    ink: '#FFFFFF',
+    glyph: '⧉',
+    points: [
+      'Private npm packages (web core, React UI, server kit, tooling) and a Flutter kit.',
+      'Entitlements client, in-app update system, and HTTP clients that ride out sleeping free-tier servers.',
+      'Versioned, tagged releases consumed by QR Ordering, Turf Booking and Platform Console.',
+    ],
+    stack: ['TypeScript', 'React', 'Flutter', 'GitHub Packages'],
+  },
+  {
+    id: 'service-maestro',
+    name: 'Service Maestro',
+    tagline: 'Enterprise field service, in your pocket.',
+    status: 'Shipped',
+    categories: ['mobile'],
+    colour: '#0A66C2',
+    ink: '#FFFFFF',
+    glyph: '⚙',
+    points: [
+      'Work orders, assets, inventory, contracts, vendors and reporting for field teams.',
+      'Built at Agelix Consulting; live on Google Play and the App Store.',
+    ],
+    stack: ['Flutter', 'REST', 'Firebase Auth', 'Azure DevOps'],
+  },
+  {
+    id: 'ai-tutor',
+    name: 'AI Language Tutor',
+    tagline: 'Talk your way into a new language.',
+    status: 'Shipped',
+    categories: ['ai', 'mobile'],
+    colour: '#FF4A1C',
+    ink: '#FFFFFF',
+    glyph: '✺',
+    points: [
+      'Voice and text conversations: Whisper listens, GPT tutors.',
+      'One of five AI MVPs led at Tri Color Initiatives for Illumia Ventures.',
+    ],
+    stack: ['Flutter', 'OpenAI GPT', 'Whisper', 'Firebase'],
+  },
+];
+
+export const earlier = [
+  { name: 'NewsForg', note: 'News CMS with a Node.js backend', href: 'https://newsforg.netlify.app/' },
+  { name: 'InventoPro', note: 'Inventory management', href: 'https://inventopro.netlify.app/' },
+  { name: "Let's Chat", note: 'WebSocket chat with image sharing' },
+];
+
+export const categories: { id: Category | 'all'; label: string }[] = [
+  { id: 'all', label: 'Everything' },
+  { id: 'platform', label: 'Platforms' },
+  { id: 'mobile', label: 'Mobile' },
+  { id: 'fullstack', label: 'Full-stack' },
+  { id: 'ai', label: 'AI' },
+];
+
+export const skills: { group: string; items: string[] }[] = [
+  { group: 'Mobile', items: ['Flutter', 'Dart', 'Riverpod', 'Bloc', 'React Native', 'Expo', 'Android', 'iOS'] },
+  { group: 'Web', items: ['TypeScript', 'React', 'Vite', 'Flutter Web', 'CSS'] },
+  { group: 'Backend & data', items: ['Node.js', 'Fastify', 'Kysely', 'PostgreSQL', 'Supabase', 'Firebase', 'Firestore', 'REST', 'GraphQL', 'WebSockets', 'SSE'] },
+  { group: 'Quality & delivery', items: ['Clean Architecture', 'SOLID', 'Patrol', 'Playwright', 'GitHub Actions', 'Azure DevOps', 'LaunchDarkly', 'New Relic', 'Ably'] },
+  { group: 'AI', items: ['OpenAI GPT', 'Whisper', 'Assistants API', 'LLM integration', 'Claude Code', 'Cursor'] },
+];
+
+export const education = [
+  {
+    title: 'Data Science & AI',
+    org: 'IIT Roorkee × Masai',
+    note: '9-month online programme',
+  },
+  {
+    title: 'B.Tech, Electronics & Telecommunication',
+    org: 'KIIT, Bhubaneswar',
+    note: '2018 — 2022 · CGPA 8.0',
+  },
+];
+
+export const marquee = ['Flutter', 'Clean Architecture', 'Multi-tenant SaaS', 'Design systems', 'Feature flags', 'Realtime', 'CI/CD', 'AI products', 'TypeScript', 'Riverpod'];
