@@ -10,7 +10,7 @@ import { reveals } from './motion/reveals';
 import { skillExplorer } from './motion/skills';
 import { smoothScroll } from './motion/smooth';
 import { themeToy } from './motion/theme';
-import { horizontalWork, projectFilters } from './motion/work';
+import { autoplayCovers, horizontalWork, projectFilters } from './motion/work';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -34,6 +34,7 @@ skillExplorer();
 copyEmail();
 projectFilters(!reducedMotion);
 photoStack(!reducedMotion);
+if (!reducedMotion) autoplayCovers();
 
 if (reducedMotion) {
   document.documentElement.classList.add('is-loaded');

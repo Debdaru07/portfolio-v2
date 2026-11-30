@@ -1,5 +1,22 @@
-export type Category = 'platform' | 'mobile' | 'fullstack' | 'ai';
-export type Status = 'Live' | 'Shipped' | 'In QA' | 'Private';
+export type Category = 'platform' | 'mobile' | 'fullstack';
+export type Status = 'Live' | 'In QA' | 'Private';
+
+export interface Shot {
+  src: string;
+  alt: string;
+}
+
+export interface Fact {
+  value: string;
+  label: string;
+}
+
+export type Cover =
+  | { kind: 'stage'; url: string; desktop: Shot; mobile: Shot }
+  | { kind: 'scroll'; url: string; page: Shot }
+  | { kind: 'info'; facts: Fact[]; screen: Shot; frame: 'phone' | 'browser'; url?: string }
+  | { kind: 'code'; facts: Fact[]; file: string; code: string }
+  | { kind: 'strip'; screens: [Shot, Shot, Shot]; steps: [string, string, string] };
 
 export interface Project {
   id: string;
@@ -9,7 +26,7 @@ export interface Project {
   categories: Category[];
   colour: string;
   ink: string;
-  glyph: string;
+  cover: Cover;
   points: string[];
   stack: string[];
   link?: { href: string; label: string };
@@ -86,21 +103,25 @@ export const roles: Role[] = [
 
 export const projects: Project[] = [
   {
-    id: 'evervows',
-    name: 'EverVows',
-    tagline: 'Multi-tenant wedding invitations, rooted in culture.',
+    id: 'aangan',
+    name: 'Aangan',
+    tagline: 'Wedding invitations rooted in the couple’s culture.',
     status: 'Live',
     categories: ['platform', 'fullstack'],
-    colour: '#2F4A7A',
+    colour: '#8E1B2B',
     ink: '#FFFFFF',
-    glyph: '❦',
+    cover: {
+      kind: 'scroll',
+      url: 'aangan-invites.web.app',
+      page: { src: 'aangan/invite', alt: 'A Bengali-style Aangan invite on a phone: betel-leaf opening, save the date, celebrations, venue map, RSVP and blessings' },
+    },
     points: [
+      '14 culture styles covering 39 regional traditions, with mixed-culture weddings where each ceremony keeps its own look.',
       'Per-couple portals plus a platform control console with audit log, kill switches and draft-to-live publishing.',
-      'Theming engine with 13 culture-specific design packs, generated palettes and automatic WCAG AA contrast correction.',
-      'CI runs tests on PGlite and PostgreSQL, applies migrations and ships preview and production builds.',
+      'One API on PostgreSQL, MySQL and PGlite, all tested in CI; motion budget keeps openings under 4.5 seconds.',
     ],
     stack: ['React', 'TypeScript', 'Fastify', 'Kysely', 'PostgreSQL', 'Vercel'],
-    link: { href: 'https://evervows-studio.web.app', label: 'evervows-studio.web.app' },
+    link: { href: 'https://aangan-invites.web.app', label: 'aangan-invites.web.app' },
   },
   {
     id: 'theme-studio',
@@ -110,9 +131,18 @@ export const projects: Project[] = [
     categories: ['platform', 'mobile'],
     colour: '#111111',
     ink: '#FFFFFF',
-    glyph: '◐',
+    cover: {
+      kind: 'info',
+      frame: 'browser',
+      facts: [
+        { value: '4', label: 'SDKs: Flutter, Web, React, React Native' },
+        { value: '4 → 1', label: 'theme layers resolve into one token set' },
+        { value: 'AA', label: 'contrast checked; failing themes can’t publish' },
+      ],
+      screen: { src: 'theme-studio/desktop', alt: 'Theme Studio editor with brand tokens and a live app preview' },
+    },
     points: [
-      'Platform → tenant → client themes resolve into one token set; apps re-theme at runtime with no rebuild or store release.',
+      'Platform → agency → project → client-app themes resolve into one token set; apps re-theme at runtime with no rebuild or store release.',
       'Live preview on phone, tablet and desktop, drafts, history and publishing.',
       'SDKs for Flutter, Web, React and React Native; packages published on npm.',
     ],
@@ -127,7 +157,15 @@ export const projects: Project[] = [
     categories: ['platform', 'fullstack'],
     colour: '#1F4E79',
     ink: '#FFFFFF',
-    glyph: '⏻',
+    cover: {
+      kind: 'info',
+      frame: 'browser',
+      facts: [
+        { value: '16', label: 'features across QR Ordering and Turf Booking' },
+        { value: 'SSE', label: 'pushes each change to product APIs in seconds' },
+      ],
+      screen: { src: 'platform-console/desktop', alt: 'Platform Console customer screen with plan, feature flags and overrides' },
+    },
     points: [
       'Per-customer subscriptions, plans, overrides and bundles resolve into versioned entitlement snapshots.',
       'Product APIs follow changes in seconds over SSE, with ETag polling as the fallback.',
@@ -143,7 +181,12 @@ export const projects: Project[] = [
     categories: ['fullstack'],
     colour: '#E4572E',
     ink: '#FFFFFF',
-    glyph: '⌗',
+    cover: {
+      kind: 'stage',
+      url: 'staff portal · live orders',
+      desktop: { src: 'qr-ordering/desktop', alt: 'Staff live order board with orders moving from new to ready' },
+      mobile: { src: 'qr-ordering/mobile', alt: 'Guest menu with photos, opened from a table QR code' },
+    },
     points: [
       'White-label guest ordering page plus a staff portal with a live order board, menu photos and printable table QRs.',
       'Guest order changes, waiter calls, refunds and plan-based feature gates from Platform Console.',
@@ -159,7 +202,15 @@ export const projects: Project[] = [
     categories: ['mobile', 'fullstack'],
     colour: '#B6E61B',
     ink: '#0B0B0B',
-    glyph: '◎',
+    cover: {
+      kind: 'strip',
+      steps: ['Slot', 'Pay', 'Food'],
+      screens: [
+        { src: 'turf-booking/mobile-1', alt: 'Slot picker with off-peak and peak prices, two evening slots selected' },
+        { src: 'turf-booking/mobile-2', alt: 'Checkout with a hold timer, peak lines, coupon field and a 25% advance option' },
+        { src: 'turf-booking/mobile-3', alt: 'Pitch-side café menu with photos and a cart' },
+      ],
+    },
     points: [
       'Flutter player app, React venue admin and a Node API, each in Clean Architecture with architecture tests.',
       'Peak pricing, coupons and an owner-configurable loyalty programme.',
@@ -175,7 +226,12 @@ export const projects: Project[] = [
     categories: ['fullstack'],
     colour: '#F2A100',
     ink: '#0B0B0B',
-    glyph: '⚿',
+    cover: {
+      kind: 'stage',
+      url: 'keyhand-app.web.app',
+      desktop: { src: 'keyhand/desktop', alt: 'Owner’s trip request with driver bids' },
+      mobile: { src: 'keyhand/mobile', alt: 'Live trip screen on a phone' },
+    },
     points: [
       'Owners post trips, verified drivers bid; live trip links, start codes and hold-to-SOS.',
       'Web push over FCM, Leaflet maps and a daily cron that expires requests and pauses lapsed licences.',
@@ -192,7 +248,12 @@ export const projects: Project[] = [
     categories: ['mobile', 'fullstack'],
     colour: '#2E7D5B',
     ink: '#FFFFFF',
-    glyph: '♲',
+    cover: {
+      kind: 'stage',
+      url: 'declutter-debdaru.web.app',
+      desktop: { src: 'declutter/desktop', alt: 'Feed of free items near you' },
+      mobile: { src: 'declutter/mobile', alt: 'Item detail with photo and request button' },
+    },
     points: [
       'Web app plus an Expo React Native app on one Supabase backend.',
       'Branded at runtime through Theme Studio.',
@@ -209,7 +270,11 @@ export const projects: Project[] = [
     categories: ['fullstack'],
     colour: '#0F5132',
     ink: '#FFFFFF',
-    glyph: '●',
+    cover: {
+      kind: 'scroll',
+      url: 'cue-hisaab.web.app',
+      page: { src: 'cue-hisaab/page', alt: 'A live snooker session: ₹55 per frame, what each player owes, every frame and the table clock' },
+    },
     points: [
       'Splits a parlour bill per frame, with fewest-transfer settle-up and a running khata.',
       'Ladders and ranks for snooker and 8/9/10-ball, per-parlour rates.',
@@ -226,7 +291,15 @@ export const projects: Project[] = [
     categories: ['mobile', 'fullstack'],
     colour: '#8B3DFF',
     ink: '#FFFFFF',
-    glyph: '?',
+    cover: {
+      kind: 'strip',
+      steps: ['Browse', 'Join', 'It’s on'],
+      screens: [
+        { src: 'upforit/mobile-1', alt: 'Discover: plans near you with spots left and how many are going' },
+        { src: 'upforit/mobile-2', alt: 'A convoy plan with public questions and 3 of 4 people needed to go live' },
+        { src: 'upforit/mobile-3', alt: 'The plan is live: group chat and the meeting code' },
+      ],
+    },
     points: [
       'Host or join gedis, rides, runs and café hops; ideas go live when enough people are in.',
       'SQL-agnostic data layer tested on PostgreSQL and MySQL in CI.',
@@ -242,43 +315,29 @@ export const projects: Project[] = [
     categories: ['platform', 'mobile'],
     colour: '#3A3A3A',
     ink: '#FFFFFF',
-    glyph: '⧉',
+    cover: {
+      kind: 'code',
+      facts: [
+        { value: '4 + 1', label: 'npm packages plus a Flutter kit' },
+        { value: '3', label: 'products built on it' },
+      ],
+      file: 'qr-ordering · features/console.ts',
+      code: `const client = createEntitlementsClient({
+  baseUrl: url,
+  serviceKey: key || undefined,
+  store,
+  onError: (err) => log.warn?.({ err }, 'platform console: entitlements sync failed, using the last snapshot'),
+});
+
+// in the staff app
+const canEdit = useFeature('order_edits');`,
+    },
     points: [
       'Private npm packages (web core, React UI, server kit, tooling) and a Flutter kit.',
       'Entitlements client, in-app update system, and HTTP clients that ride out sleeping free-tier servers.',
       'Versioned, tagged releases consumed by QR Ordering, Turf Booking and Platform Console.',
     ],
     stack: ['TypeScript', 'React', 'Flutter', 'GitHub Packages'],
-  },
-  {
-    id: 'service-maestro',
-    name: 'Service Maestro',
-    tagline: 'Enterprise field service, in your pocket.',
-    status: 'Shipped',
-    categories: ['mobile'],
-    colour: '#0A66C2',
-    ink: '#FFFFFF',
-    glyph: '⚙',
-    points: [
-      'Work orders, assets, inventory, contracts, vendors and reporting for field teams.',
-      'Built at Agelix Consulting; live on Google Play and the App Store.',
-    ],
-    stack: ['Flutter', 'REST', 'Firebase Auth', 'Azure DevOps'],
-  },
-  {
-    id: 'ai-tutor',
-    name: 'AI Language Tutor',
-    tagline: 'Talk your way into a new language.',
-    status: 'Shipped',
-    categories: ['ai', 'mobile'],
-    colour: '#FF4A1C',
-    ink: '#FFFFFF',
-    glyph: '✺',
-    points: [
-      'Voice and text conversations: Whisper listens, GPT tutors.',
-      'One of five AI MVPs led at Tri Color Initiatives for Illumia Ventures.',
-    ],
-    stack: ['Flutter', 'OpenAI GPT', 'Whisper', 'Firebase'],
   },
 ];
 
@@ -293,7 +352,6 @@ export const categories: { id: Category | 'all'; label: string }[] = [
   { id: 'platform', label: 'Platforms' },
   { id: 'mobile', label: 'Mobile' },
   { id: 'fullstack', label: 'Full-stack' },
-  { id: 'ai', label: 'AI' },
 ];
 
 export const skills: { group: string; items: string[] }[] = [

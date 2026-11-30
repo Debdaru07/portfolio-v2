@@ -20,6 +20,16 @@ export function projectFilters(animate: boolean) {
   }
 }
 
+/** Touch screens can't hover, so scrolling covers play while mostly in view. */
+export function autoplayCovers() {
+  if (!window.matchMedia('(hover: none)').matches || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.target.classList.toggle('is-playing', e.isIntersecting)),
+    { threshold: 0.6 },
+  );
+  $$('.project').forEach((card) => card.querySelector('.cover-scroll') && io.observe(card));
+}
+
 /** Desktop: the work section pins and the cards travel sideways with scroll. */
 export function horizontalWork() {
   const pin = $('.work-pin');

@@ -1,4 +1,5 @@
-import { categories, earlier, education, marquee, profile, projects, roles, skills, stats, type Project } from './content';
+import { categories, earlier, education, marquee, profile, projects, roles, skills, stats, type Cover, type Fact, type Project, type Shot } from './content';
+import { shotSizes } from './shots';
 
 const esc = (value: string) => value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 const two = (n: number) => String(n).padStart(2, '0');
@@ -53,19 +54,53 @@ export function rolesList(): string {
     .join('');
 }
 
+function img(shot: Shot, cls = ''): string {
+  const size = shotSizes[shot.src];
+  if (!size) throw new Error(`Missing screenshot ${shot.src}: run npm run shots`);
+  return `<img class="${cls}" src="/shots/${shot.src}.webp" width="${size[0]}" height="${size[1]}" alt="${esc(shot.alt)}" loading="lazy" decoding="async">`;
+}
+
+const browser = (url: string, body: string, cls = '') =>
+  `<div class="dev-browser ${cls}"><div class="dev-bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(url)}</span></div><div class="dev-view">${body}</div></div>`;
+
+const phone = (body: string, cls = '') => `<div class="dev-phone ${cls}"><div class="dev-screen">${body}</div></div>`;
+
+const facts = (list: Fact[]) =>
+  `<dl class="cover-facts">${list.map((f) => `<div class="cover-fact"><dt>${esc(f.value)}</dt><dd>${esc(f.label)}</dd></div>`).join('')}</dl>`;
+
+function coverArt(c: Cover): string {
+  switch (c.kind) {
+    case 'stage':
+      return browser(c.url, img(c.desktop)) + phone(img(c.mobile));
+    case 'scroll': {
+      const [w, h] = shotSizes[c.page.src] ?? [1, 1];
+      const seconds = Math.min(14, Math.max(4, (h / w) * 0.45)).toFixed(1);
+      return browser(c.url, img(c.page, 'scroll-shot'), 'is-scroll').replace('class="dev-view"', `class="dev-view" style="--scroll-dur:${seconds}s"`) + `<span class="cover-hint mono" aria-hidden="true">Hover to scroll</span>`;
+    }
+    case 'info':
+      return facts(c.facts) + (c.frame === 'phone' ? phone(img(c.screen)) : browser(c.url ?? '', img(c.screen)));
+    case 'code':
+      return facts(c.facts) + `<figure class="code-card"><figcaption class="mono">${esc(c.file)}</figcaption><pre><code>${esc(c.code)}</code></pre></figure>`;
+    case 'strip':
+      return c.screens.map((s, n) => phone(img(s), `strip-${n + 1}`)).join('');
+  }
+}
+
 function projectCard(p: Project, i: number): string {
+  const steps = p.cover.kind === 'strip' ? `<ol class="project-steps mono">${p.cover.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>` : '';
   return `<article class="project" data-cats="${p.categories.join(' ')}" data-stack="${esc(p.stack.join('|'))}" style="--p-bg:${p.colour};--p-ink:${p.ink}" tabindex="0">
-    <div class="project-cover">
+    <div class="project-cover cover-${p.cover.kind}">
       <span class="project-no mono">${two(i + 1)}</span>
-      <span class="project-status mono">${esc(p.status)}</span>
-      <span class="project-glyph" aria-hidden="true">${esc(p.glyph)}</span>
+      <span class="project-status mono${p.status === 'Live' ? ' is-live' : ''}">${esc(p.status)}</span>
+      ${coverArt(p.cover)}
     </div>
+    ${steps}
     <div class="project-body">
       <h3 class="project-name">${esc(p.name)}</h3>
       <p class="project-tagline serif">${esc(p.tagline)}</p>
       <ul class="project-points">${p.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
       <ul class="project-stack mono" aria-label="Built with">${p.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
-      ${p.link ? external(p.link.href, p.link.label, 'project-link mono') : `<span class="project-link mono is-muted">${p.status === 'Private' || p.status === 'In QA' ? 'Private repo · demo on request' : 'Client work'}</span>`}
+      ${p.link ? external(p.link.href, p.link.label, 'project-link mono') : `<span class="project-link mono is-muted">Private repo · demo on request</span>`}
     </div>
   </article>`;
 }
